@@ -1,0 +1,89 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+<div class="container-fluid">
+    <h3 class="mb-3">Alerts Dashboard: Review and Dispatch</h3>
+    <p class="text-muted">Review incoming alerts. Only 'Approved' alerts are sent to authorities by the background worker.</p>
+
+    <div class="card">
+        <div class="card-body">
+            {% if alerts %}
+            <div class="table-responsive">
+                <table class="table table-striped table-hover align-middle">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Time (UTC)</th>
+                            <th>Source</th>
+                            <th>Location</th>
+                            <th>Severity</th>
+                            <th>Message</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for alert in alerts %}
+                        <tr>
+                            <td>{{ alert['id'] }}</td>
+                            <td>{{ alert['created_at'] }}</td>
+                            <td>{{ alert['source'] }}</td>
+                            <td>{{ alert['location'] }}</td>
+                            <td>
+                                <!-- Dynamic Severity Badge with Custom CSS Classes -->
+                                <span class="badge badge-severity-{{ alert['severity']|lower }}">{{ alert['severity']|upper }}</span>
+                            </td>
+                            <td>{{ alert['message'] }}</td>
+                            <td>
+                                <!-- Dynamic Status Badge -->
+                                {% if alert['status'] == 'Pending' %}
+                                    <span class="badge badge-severity-pending">{{ alert['status']|upper }}</span>
+                                {% elif alert['status'] == 'Approved' %}
+                                    <span class="badge badge-severity-strong text-dark">{{ alert['status']|upper }}</span>
+                                {% elif alert['status'] == 'Sent' %}
+                                    <span class="badge badge-severity-sent">{{ alert['status']|upper }}</span>
+                                {% endif %}
+                            </td>
+                            <!-- <td>
+                                {% if alert['status'] == 'Pending' %}
+                                <form action="{{ url_for('approve_alert', alert_id=alert['id']) }}" method="POST">
+                                    <button type="submit" class="btn btn-success btn-sm">Approve & Dispatch</button>
+                                </form>
+                                {% else %}
+                                    -
+                                {% endif %}
+                            </td> -->
+
+                            <!-- And REPLACE it with this: -->
+                            <td>
+                                <div class="d-flex gap-1">
+                                    <!-- Approve Button (only shows for 'Pending' alerts) -->
+                                    {% if alert['status'] == 'Pending' %}
+                                    <form action="{{ url_for('approve_alert', alert_id=alert['id']) }}" method="POST">
+                                        <button type="submit" class="btn btn-success btn-sm">Approve</button>
+                                    </form>
+                                    {% endif %}
+
+                                    <!-- NEW Delete Button (shows for ALL alerts) -->
+                                    <form action="{{ url_for('delete_alert', alert_id=alert['id']) }}" method="POST">
+                                        <button type="submit" class="btn btn-outline-danger btn-sm" 
+                                                onclick="return confirm('Are you sure you want to permanently delete this alert?');">
+                                            Delete
+                                        </button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <div class="alert alert-info" role="alert">
+                No alerts have been generated yet. Please ensure the collector.py script is running.
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

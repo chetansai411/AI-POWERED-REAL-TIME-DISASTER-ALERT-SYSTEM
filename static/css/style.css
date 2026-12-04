@@ -1,0 +1,96 @@
+/* Custom Styles for SURAKSHA-SETU: Clean, Professional, and Focused */
+
+:root {
+    --primary-color: #007bff; /* Standard Blue (Used for buttons, links) */
+    --secondary-color: #6c757d; /* Gray (Used for general text) */
+    --accent-color: #28a745; /* Green (Used for 'Safe' or 'Success') */
+    --severe-color: #dc3545; /* Red (Used for Critical Alerts) */
+    --strong-color: #ffc107; /* Orange (Used for High Alerts) */
+    --background-light: #f8f9fa; /* Light Gray Background */
+    --card-bg: #ffffff; /* White Card Background */
+    --navbar-bg: #343a40; /* Dark Navbar Background */
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: var(--background-light);
+    color: var(--secondary-color);
+    padding-top: 56px; /* Space for fixed navbar */
+}
+
+/* --- Navbar Customization --- */
+.navbar {
+    background-color: var(--navbar-bg) !important;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.navbar-brand {
+    font-weight: 700;
+    color: white !important;
+    font-size: 1.5rem;
+}
+
+.nav-link {
+    color: rgba(255, 255, 255, 0.7) !important;
+    font-weight: 500;
+}
+
+.nav-link:hover {
+    color: white !important;
+}
+
+/* Sender Info Display (New UX Feature) */
+.sender-info {
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 0.9rem;
+    margin-right: 1rem;
+    padding-top: 8px;
+}
+
+/* --- Card and Form Styling --- */
+.card {
+    border: none;
+    border-radius: 8px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.05);
+}
+
+.form-label {
+    font-weight: 600;
+    color: #343a40;
+}
+
+/* --- Map Styling (Dashboard) --- */
+#map {
+    height: 80vh;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+/* --- Custom Badges (Severity) --- */
+.badge-severity-moderate { background-color: var(--primary-color) !important; color: white; }
+.badge-severity-strong { background-color: var(--strong-color) !important; color: #343a40; }
+.badge-severity-severe { background-color: var(--severe-color) !important; color: white; }
+.badge-severity-high { background-color: #dc3545 !important; color: white; }
+.badge-severity-pending { background-color: #ffc107 !important; color: #343a40; }
+.badge-severity-sent { background-color: var(--accent-color) !important; color: white; }
+
+/* --- Accordion Customization (Settings Guide) --- */
+.accordion-button {
+    background-color: var(--card-bg) !important;
+    color: var(--primary-color) !important;
+    font-weight: 600;
+}
+.accordion-button:not(.collapsed) {
+    background-color: var(--primary-color) !important;
+    color: white !important;
+}
+
+.accordion-body ol {
+    margin-top: 0.5rem;
+    padding-left: 1.25rem;
+}
+
+/* Ensure main content container has correct padding for the fixed navbar */
+main.container-fluid {
+    padding-top: 1rem;
+}

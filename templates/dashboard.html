@@ -1,0 +1,41 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+    <div class="container-fluid">
+        <h3 class="mb-3">Real-Time Disaster Monitoring Map</h3>
+        
+        <!-- Check for OWM API Key Status -->
+        {% if get_system_setting('OWM_API_KEY') %}
+            <div class="alert alert-success d-flex align-items-center" role="alert">
+                <i class="fas fa-check-circle me-2"></i>
+                <div class="fw-bold me-3">Map Data:</div> 
+                OWM Key Loaded. You can click anywhere on the map to get weather details.
+            </div>
+        {% else %}
+            <div class="alert alert-warning d-flex align-items-center" role="alert">
+                <i class="fas fa-exclamation-triangle me-2"></i>
+                <div class="fw-bold me-3">Map Data:</div> 
+                OWM Key is missing. Weather layers are disabled. Please configure in <a href="{{ url_for('settings') }}">System Settings</a>.
+            </div>
+        {% endif %}
+
+        <!-- The map will be rendered inside this div -->
+        <div id="map"></div>
+
+        <!-- SCRIPT TO PASS API KEY TO JAVASCRIPT -->
+        <script>
+            // This is the CRUCIAL step: Pass the API key (which Python has fetched) to the global JS variable.
+            window.OWM_API_KEY = "{{ get_system_setting('OWM_API_KEY') }}";
+        </script>
+        
+        <!-- Link to our custom map script -->
+        <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    </div>
+    
+    <!-- We need the get_system_setting function in the template, so we add a helper macro (which is defined in app.py) -->
+    {% endblock %}
+
+{% block scripts %}
+    <!-- Font Awesome for icons -->
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+{% endblock %}```
