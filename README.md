@@ -1,8 +1,6 @@
 # AI-POWERED-REAL-TIME-DISASTER-ALERT-SYSTEM
 An automated early-warning platform built with Python and Flask that eliminates disaster response latency. It ingests live USGS and OpenWeatherMap data, evaluates earthquake and flood threats via Scikit-Learn, maps hazards with Leaflet.js and NASA GIBS for human-in-the-loop verification, and routes targeted alerts to regional authorities.
 
-![ Banner](https://your-image-url-here.com/banner.png)  <!-- Optional: You can create a simple banner image -->
-
 **Ai powered real time disaster alert system (meaning "Safety Bridge") is a dynamic, B2A (Business-to-Authority) disaster management platform designed to automate and accelerate the communication pipeline between real-time disaster detection and government response.**
 
 This project demonstrates a full-stack application that intelligently monitors global data, uses a custom-trained AI model for analysis, and dispatches targeted alerts to the correct authorities.
